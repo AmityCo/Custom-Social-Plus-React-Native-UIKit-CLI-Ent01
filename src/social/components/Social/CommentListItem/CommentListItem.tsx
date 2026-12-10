@@ -28,6 +28,7 @@ import {
 import { getAmityUser } from '../../../../core/legacy/user';
 import { Pressable } from 'react-native';
 import useAuth from '../../../../core/hooks/useAuth';
+import { useSyncedText } from '../../../../core/hooks/useSyncedText';
 import {
   isReportTarget,
   unReportTargetById,
@@ -124,7 +125,7 @@ const CommentListItem = ({
   const { onNextPage, hasNextPage } = replyCommentCollection ?? {};
 
   const [isOpenReply, setIsOpenReply] = useState<boolean>(false);
-  const [textComment, setTextComment] = useState<string>(data?.text);
+  const [textComment, setTextComment] = useSyncedText(data?.text);
   const [isVisible, setIsVisible] = useState(false);
   const [isReportByMe, setIsReportByMe] = useState<boolean>(false);
   const {

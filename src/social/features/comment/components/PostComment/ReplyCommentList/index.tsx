@@ -25,6 +25,7 @@ import {
 } from '../../../../../../core/legacy/comment';
 import { Pressable } from 'react-native';
 import useAuth from '../../../../../../core/hooks/useAuth';
+import { useSyncedText } from '../../../../../../core/hooks/useSyncedText';
 import { useTimeDifference } from '../../../../../hooks/useTimeDifference';
 import { useGlobalBehavior } from '../../../../../hooks/useGlobalBehavior';
 import { unReportTargetById } from '../../../../../../core/legacy/feed';
@@ -104,7 +105,7 @@ const ReplyCommentList = ({
     reactions.like ? reactions.like : 0
   );
   const { client, apiRegion } = useAuth();
-  const [textComment, setTextComment] = useState<string>(data.text);
+  const [textComment, setTextComment] = useSyncedText(data?.text);
   const [isVisible, setIsVisible] = useState(false);
   const [isReactionListVisible, setIsReactionListVisible] = useState(false);
   const {

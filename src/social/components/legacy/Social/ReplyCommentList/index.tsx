@@ -27,6 +27,7 @@ import {
 
 import { Pressable } from 'react-native';
 import useAuth from '../../../../../core/hooks/useAuth';
+import { useSyncedText } from '../../../../../core/hooks/useSyncedText';
 import {
   isReportTarget,
   unReportTargetById,
@@ -104,7 +105,7 @@ export default function ReplyCommentList({
 
   const { client, apiRegion } = useAuth();
 
-  const [textComment, setTextComment] = useState<string>(data.text);
+  const [textComment, setTextComment] = useSyncedText(data?.text);
   const [isVisible, setIsVisible] = useState(false);
   const [isReportByMe, setIsReportByMe] = useState<boolean>(false);
   const {
