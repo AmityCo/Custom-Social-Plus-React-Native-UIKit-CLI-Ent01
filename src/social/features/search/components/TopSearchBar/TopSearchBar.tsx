@@ -9,15 +9,18 @@ import { Text } from '../../../../../core/components/Text';
 type AmityTopSearchBarComponentType = {
   setSearchValue: (arg: string) => void;
   searchType: TabName;
+  /** Text to start with, such as the hashtag that was tapped. */
+  initialValue?: string;
 };
 
 const AmityTopSearchBarComponent = ({
   setSearchValue,
   searchType,
+  initialValue = '',
 }: AmityTopSearchBarComponentType) => {
   const styles = useStyles();
   const navigation = useNavigation();
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState(initialValue);
   const searchIcon = useConfigImageUri({
     configPath: {
       page: PageID.social_global_search_page,

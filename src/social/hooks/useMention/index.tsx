@@ -24,6 +24,8 @@ type UseMentionProps = {
   setMentionUsers: (user: TSearchItem) => void;
   isMentionLimitReached?: boolean;
   onMentionLimitReached?: () => void;
+  /** Colors hashtags while typing. Only posts have hashtags, not comments. */
+  highlightHashtags?: boolean;
 };
 
 type RenderSuggestionsProps = {
@@ -40,6 +42,7 @@ function useMention({
   setMentionPosition,
   isMentionLimitReached,
   onMentionLimitReached,
+  highlightHashtags = false,
 }: UseMentionProps) {
   const { styles, theme } = useStyles();
   const [cursorIndex, setCursorIndex] = useState(0);
@@ -67,6 +70,15 @@ function useMention({
         color: theme.colors.primary,
       },
     },
+    ...(highlightHashtags && {
+      hashtag: {
+        // createHashtagRegex, with its one group around the # as well.
+        pattern: /(?<![\p{L}\p{N}\p{M}_#])(#[\p{L}\p{N}\p{M}_]{1,100})/gu,
+        textStyle: {
+          color: theme.colors.primary,
+        },
+      },
+    }),
   };
 
   const { textInputProps, triggers } = useMentions({

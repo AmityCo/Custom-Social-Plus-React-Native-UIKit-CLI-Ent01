@@ -12,10 +12,18 @@ export interface LinkPreviewProps {
   text: string;
   mentionPositionArr: IMentionPosition[];
   keyword?: string;
+  hashtags?: string[];
+  onPressHashtag?: (hashtag: string) => void;
 }
 
 export const LinkPreview = React.memo(
-  ({ text, mentionPositionArr, keyword }: LinkPreviewProps) => {
+  ({
+    text,
+    mentionPositionArr,
+    keyword,
+    hashtags,
+    onPressHashtag,
+  }: LinkPreviewProps) => {
     const [data, setData] = React.useState(null);
 
     const styles = useStyles();
@@ -86,6 +94,8 @@ export const LinkPreview = React.memo(
           textPost={text}
           mentionPositionArr={mentionPositionArr}
           keyword={keyword}
+          hashtags={hashtags}
+          onPressHashtag={onPressHashtag}
         />
         {data?.link && (
           <TouchableOpacity

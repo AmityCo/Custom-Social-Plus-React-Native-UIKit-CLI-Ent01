@@ -12,12 +12,22 @@ import AmityUserSearchResultComponent from '../../features/search/components/Use
 import { PostSearchResult } from '../../features/search/components/PostSearchResult';
 import CommunityListSkeleton from '../../components/CommunityListSkeleton/CommunityListSkeleton';
 import { View } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../../core/routes/RouteParamList';
 
-const AmitySocialGlobalSearchPage = () => {
+// Optional: a host can also render the page itself, without a route.
+type AmitySocialGlobalSearchPageProps = Partial<
+  NativeStackScreenProps<RootStackParamList, 'AmitySocialGlobalSearchPage'>
+>;
+
+const AmitySocialGlobalSearchPage = ({
+  route,
+}: AmitySocialGlobalSearchPageProps) => {
+  const initialKeyword = route?.params?.keyword ?? '';
   const pageId = PageID.social_global_search_page;
   const { isExcluded, themeStyles } = useAmityPage({ pageId });
   const styles = useStyles(themeStyles);
-  const [searchValue, setSearchValue] = useState('');
+  const [searchValue, setSearchValue] = useState(initialKeyword);
   const [searchType, setSearchType] = useState(TabName.Posts);
 
   const { searchResult, onNextCommunityPage, onNextUserPage, isLoading } =
@@ -39,6 +49,7 @@ const AmitySocialGlobalSearchPage = () => {
       <AmityTopSearchBarComponent
         searchType={searchType}
         setSearchValue={setSearchValue}
+        initialValue={initialKeyword}
       />
       <CustomTab
         onTabChange={setSearchType}

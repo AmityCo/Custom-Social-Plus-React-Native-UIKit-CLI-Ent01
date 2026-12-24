@@ -1,10 +1,10 @@
+import { createHashtagRegex } from '../../../../core/utils/hashtag';
+
 export type KeywordPart = {
   text: string;
   isMatch: boolean;
 };
 
-// The web UIKit's hashtag pattern.
-const HASHTAG_REGEX = /(?<![\p{L}\p{N}\p{M}_#])#[\p{L}\p{N}\p{M}_]{1,100}/gu;
 const WORD_CHAR_REGEX = /[A-Za-z0-9_]/;
 
 const escapeRegex = (value: string) =>
@@ -71,7 +71,7 @@ export function splitByKeyword(text: string, keyword?: string): KeywordPart[] {
     );
   };
 
-  const hashtagRegex = new RegExp(HASHTAG_REGEX);
+  const hashtagRegex = createHashtagRegex();
   let lastIndex = 0;
   let hashtag: RegExpExecArray | null;
   while ((hashtag = hashtagRegex.exec(text)) !== null) {

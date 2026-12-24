@@ -19,6 +19,7 @@ import { IMentionPosition } from '../../../core/types';
 import PollContent from '../PollContent';
 import { reportSwallowed } from '../../../core/errorReporter';
 import { Text } from '../../../core/components/Text';
+import { usePostHashtags } from './hooks/usePostHashtags';
 
 interface IPostContent {
   post: Amity.Post;
@@ -46,6 +47,7 @@ const PostContent: React.FC<IPostContent> = ({
   const pollKey = (poll: { pollId: string }) => poll.pollId;
 
   const { apiRegion } = useAuth();
+  const { hashtags, onPressHashtag } = usePostHashtags(post);
   const [imagePosts, setImagePosts] = useState<string[]>([]);
   const [videoPosts, setVideoPosts] = useState<IVideoPost[]>([]);
   const [pollIds, setPollIds] = useState<{ pollId: string }[]>([]);
@@ -336,6 +338,8 @@ const PostContent: React.FC<IPostContent> = ({
             text={textPost}
             mentionPositionArr={[...mentionPositionArr]}
             keyword={keyword}
+            hashtags={hashtags}
+            onPressHashtag={onPressHashtag}
           />
         )}
         {textPost && childrenPosts?.length > 0 && (
@@ -343,6 +347,8 @@ const PostContent: React.FC<IPostContent> = ({
             textPost={textPost}
             mentionPositionArr={[...mentionPositionArr]}
             keyword={keyword}
+            hashtags={hashtags}
+            onPressHashtag={onPressHashtag}
           />
         )}
       </Pressable>

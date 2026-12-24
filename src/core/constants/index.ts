@@ -80,6 +80,8 @@ export const MAXIMUM_POST_CHARACTERS = 50000;
 
 export const MAX_MENTION_USERS = 30;
 
+export const MAX_HASHTAGS = 30;
+
 export const ERROR_CODE = {
   BLOCKED_WORD: '400308',
   BLOCKED_URL: '400309',
@@ -325,6 +327,12 @@ export const ALERT = {
     TOO_MANY: {
       TITLE: 'Too many users mentioned',
       MESSAGE: 'You can only mention up to %s users per post.',
+    },
+  },
+  HASHTAG: {
+    TOO_MANY: {
+      TITLE: 'Hashtag limit reached',
+      MESSAGE: 'You can only add up to %s hashtags per post.',
     },
   },
   COMMUNITY_INVITATION: {

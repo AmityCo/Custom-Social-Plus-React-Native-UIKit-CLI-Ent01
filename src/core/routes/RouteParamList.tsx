@@ -11,7 +11,7 @@ import { AmityPostCategory } from '../../social/enums/AmityPostContentComponentS
 
 export type RootStackParamList = {
   AmitySocialHomePage: { postIdCallBack?: string };
-  AmitySocialGlobalSearchPage: undefined;
+  AmitySocialGlobalSearchPage: { keyword?: string } | undefined;
   AmityMyCommunitiesSearchPage: undefined;
   CommunityHome: {
     communityId: string;

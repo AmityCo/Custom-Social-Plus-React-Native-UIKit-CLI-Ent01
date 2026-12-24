@@ -10,6 +10,7 @@ import {
 import { IMentionPosition } from '../../core/types';
 import { Alert } from 'react-native';
 import { createUrlRegex, text_contain_blocked_word } from '../constants';
+import { extractHashtags, getHashtagTexts } from '../utils/hashtag';
 
 function extractLinks(text: string): Amity.Link[] {
   if (!text) return [];
@@ -115,6 +116,7 @@ export async function createPostToFeed(
   mentionPosition: IMentionPosition[]
 ): Promise<Amity.Post<any>> {
   const detectedLinks = extractLinks(content.text);
+  const hashtags = extractHashtags(content.text);
   let postParam = {
     targetType: targetType,
     targetId: targetId,
@@ -124,8 +126,12 @@ export async function createPostToFeed(
             { type: 'user', userIds: mentionees },
           ] as Amity.MentionType['user'][])
         : [],
-    metadata: { mentioned: mentionPosition },
+    metadata: {
+      mentioned: mentionPosition,
+      ...(hashtags.length > 0 && { hashtags }),
+    },
     ...(detectedLinks.length > 0 && { links: detectedLinks }),
+    ...(hashtags.length > 0 && { hashtags: getHashtagTexts(hashtags) }),
   };
   if (postType === 'text') {
     const newPostParam = {
@@ -186,6 +192,7 @@ export async function editPost(
   mentionPosition: IMentionPosition[]
 ): Promise<Amity.Post<any>> {
   const detectedLinks = extractLinks(content.text);
+  const hashtags = extractHashtags(content.text);
   let postParam = {
     mentionees:
       mentionees.length > 0
@@ -193,8 +200,14 @@ export async function editPost(
             { type: 'user', userIds: mentionees },
           ] as Amity.MentionType['user'][])
         : [],
-    metadata: { mentioned: mentionPosition },
+    metadata: {
+      mentioned: mentionPosition,
+      ...(hashtags.length > 0 && { hashtags }),
+    },
     ...(detectedLinks.length > 0 && { links: detectedLinks }),
+    // Sent even when empty, so that removing a hashtag from the text also
+    // removes the post from that hashtag's search results.
+    hashtags: getHashtagTexts(hashtags),
   };
   if (postType === 'text') {
     const newPostParam = {

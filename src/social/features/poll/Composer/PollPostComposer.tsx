@@ -35,6 +35,11 @@ import {
 } from './components/PollDurationBottomSheet';
 import { replaceTriggerValues } from 'react-native-controlled-mentions';
 import useMention from '../../../hooks/useMention';
+import { useHashtagLimit } from '../../../hooks/useHashtagLimit';
+import {
+  extractHashtags,
+  getHashtagTexts,
+} from '../../../../core/utils/hashtag';
 import { IMentionPosition } from '../../../../core/types';
 import { useUIKitDispatch } from '../../../../core/stores/store';
 
@@ -188,7 +193,10 @@ const PollPostComposer = () => {
   const privateCommunityId =
     targetType === 'community' && !community?.isPublic && targetId;
 
+  useHashtagLimit(pollQuestion);
+
   const { renderInput, renderSuggestions } = useMention({
+    highlightHashtags: true,
     value: pollQuestion,
     onChange: setPollQuestion,
     communityId: privateCommunityId,
@@ -262,6 +270,9 @@ const PollPostComposer = () => {
         },
       ];
 
+      const text = replaceTriggerValues(pollQuestion, ({ name }) => `@${name}`);
+      const hashtags = extractHashtags(text);
+
       // TODO: share logic for admin approval
       const response = await PostRepository.createPost({
         dataType: 'poll',
@@ -269,10 +280,14 @@ const PollPostComposer = () => {
         targetId,
         data: {
           pollId,
-          text: replaceTriggerValues(pollQuestion, ({ name }) => `@${name}`),
+          text,
         },
         mentionees,
-        metadata: { mentioned: mentionPosition },
+        metadata: {
+          mentioned: mentionPosition,
+          ...(hashtags.length > 0 && { hashtags }),
+        },
+        ...(hashtags.length > 0 && { hashtags: getHashtagTexts(hashtags) }),
       });
 
       dispatch(addPostToGlobalFeed(response.data));

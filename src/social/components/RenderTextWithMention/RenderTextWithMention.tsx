@@ -9,6 +9,7 @@ import { createUrlRegex } from '../../../core/constants';
 import { ReadMore } from '../../../core/components/ReadMore';
 import { Text } from '../../../core/components/Text';
 import { useFontFamily } from '../../../core/providers/FontProvider';
+import { splitByHashtag } from './utils/splitByHashtag';
 import { splitByKeyword } from './utils/splitByKeyword';
 
 interface IrenderTextWithMention {
@@ -16,6 +17,10 @@ interface IrenderTextWithMention {
   textPost: string;
   isTitle?: boolean;
   keyword?: string;
+  /** The hashtags to make tappable, without the #. */
+  hashtags?: string[];
+  /** Called with the tapped hashtag, including the #. */
+  onPressHashtag?: (hashtag: string) => void;
 }
 
 interface LinkInfo {
@@ -29,6 +34,8 @@ const RenderTextWithMention: React.FC<IrenderTextWithMention> = ({
   textPost,
   isTitle,
   keyword,
+  hashtags,
+  onPressHashtag,
 }) => {
   const styles = useStyles();
   const resolveFontFamily = useFontFamily();
@@ -79,9 +86,7 @@ const RenderTextWithMention: React.FC<IrenderTextWithMention> = ({
     [handleLinkClick, mentionClick]
   );
 
-  // React Native's own Text, not the UIKit's: ReadMore drops any other
-  // component from the text it cuts short.
-  const renderText = (text: string) => {
+  const renderKeyword = (text: string) => {
     if (!keyword) return text;
     const highlightFont = resolveFontFamily?.(
       styles.keywordHighlight.fontWeight
@@ -104,17 +109,44 @@ const RenderTextWithMention: React.FC<IrenderTextWithMention> = ({
     );
   };
 
+  const renderText = (text: string) => {
+    if (!hashtags?.length) return renderKeyword(text);
+    return splitByHashtag(text, hashtags).map((part, i) => {
+      if (!part.isHashtag) {
+        return (
+          <Fragment key={`text-${i}`}>{renderKeyword(part.text)}</Fragment>
+        );
+      }
+      // Already the results of this hashtag, so a tap opens the post instead.
+      const isCurrentSearch = part.text === keyword?.trim();
+      return (
+        <RNText
+          key={`hashtag-${i}`}
+          allowFontScaling={false}
+          style={styles.mentionText}
+          {...(!isCurrentSearch && {
+            accessibilityRole: 'link',
+            onPress: () => onPressHashtag?.(part.text),
+          })}
+        >
+          {renderKeyword(part.text)}
+        </RNText>
+      );
+    });
+  };
+
   if (heightlightTextPositions.length === 0) {
     return (
       <ReadMore
         key={textPost}
+        formatText={keyword || hashtags?.length ? renderText : undefined}
         numberOfLines={8}
         seeMoreStyle={styles.moreLessButton}
         style={[styles.inputText, isTitle && styles.bold]}
         seeLessStyle={styles.moreLessButton}
         seeLessText=""
       >
-        {renderText(textPost)}
+        {textPost}
       </ReadMore>
     );
   }

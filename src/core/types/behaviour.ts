@@ -72,6 +72,11 @@ export interface IBehaviour {
     }) => void;
     goToUserProfilePage?: (arg?: { userId?: string }) => void;
     goToPostComposerPage?: () => void;
+    /**
+     * Called when a hashtag in a post is tapped. `keyword` includes the `#`.
+     * Default opens the global search page on that hashtag's posts.
+     */
+    goToSocialGlobalSearchPage?: (context: { keyword: string }) => void;
   };
   AmityPostComposerPageBehavior?: {
     onPressPost?: () => void;
