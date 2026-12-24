@@ -423,6 +423,8 @@ const CommentListItem = ({
           )}
           {isOpenReply && (
             <FlatList
+              // Keeps a reply's open modal alive - see CommentList.
+              removeClippedSubviews={false}
               data={replyCommentList}
               renderItem={({ item }) => (
                 <ReplyCommentList

@@ -342,6 +342,10 @@ const CommentList: FC<ICommentListProp> = ({
     <View style={styles.root}>
       <FlatList
         keyboardShouldPersistTaps="handled"
+        // Rows hold modals with a text input (edit, report). On Android the
+        // keyboard shrinks this list behind the modal, and a clipped row is
+        // detached, which closes its modal and the keyboard with it.
+        removeClippedSubviews={false}
         data={itemWithAds}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => {

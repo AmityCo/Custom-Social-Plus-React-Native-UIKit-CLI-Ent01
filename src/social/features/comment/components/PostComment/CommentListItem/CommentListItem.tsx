@@ -479,6 +479,8 @@ const CommentListItem = ({
           )}
           {isOpenReply && replyCommentList?.length > 0 && (
             <FlatList
+              // Keeps a reply's open modal alive - see PostComment.
+              removeClippedSubviews={false}
               data={replyCommentList}
               renderItem={({ item }) => (
                 // Pending replies show faded and untappable, as comments do.

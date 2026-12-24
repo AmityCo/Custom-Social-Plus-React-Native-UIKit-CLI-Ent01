@@ -219,6 +219,10 @@ const AmityPostCommentComponent: FC<AmityPostCommentComponentType> = ({
       <FlatList
         ListHeaderComponent={ListHeaderComponent}
         keyboardShouldPersistTaps="handled"
+        // Rows hold modals with a text input (edit, report). On Android the
+        // keyboard shrinks this list behind the modal, and a clipped row is
+        // detached, which closes its modal and the keyboard with it.
+        removeClippedSubviews={false}
         data={itemWithAds}
         renderItem={renderCommentListItem}
         // Comments key by id alone. With the index in the key, a new comment at
