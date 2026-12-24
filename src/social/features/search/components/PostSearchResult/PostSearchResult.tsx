@@ -37,9 +37,8 @@ export function PostSearchResult({
       style={styles.container}
       data={posts}
       keyExtractor={(item) => item.postId}
-      renderItem={({ item, index }) => (
+      renderItem={({ item }) => (
         <>
-          {index !== 0 && <Divider />}
           <AmityPostContentComponent
             post={item}
             keyword={query}
@@ -47,20 +46,15 @@ export function PostSearchResult({
               AmityPostContentComponentStyleEnum.feed
             }
           />
+          {/* After the last post too, to show where it ends. */}
+          <Divider />
         </>
       )}
       onEndReached={onEndReached}
       onEndReachedThreshold={0.5}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
-      ListFooterComponent={
-        isSearching ? (
-          <>
-            {posts.length > 0 && <Divider />}
-            <PostFeedSkeleton />
-          </>
-        ) : null
-      }
+      ListFooterComponent={isSearching ? <PostFeedSkeleton /> : null}
       ListEmptyComponent={isEmpty ? <NoResult style={styles.empty} /> : null}
     />
   );
