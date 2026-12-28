@@ -43,6 +43,7 @@ import { CommentRepository } from '@amityco/ts-sdk-react-native';
 import { useGlobalBehavior, useTimeDifference } from '../../../../../hooks';
 import ModeratorBadgeElement from '../../../../../elements/ModeratorBadgeElement/ModeratorBadgeElement';
 import { BrandBadge } from '../../../../../elements/BrandBadge';
+import { UserTagBadges } from '../../../../../elements/UserTagBadges';
 import { ComponentID, PageID } from '../../../../../enums';
 import { LinkPreview } from '../../../../../components/PreviewLink/LinkPreview';
 import AmityReactionListComponent from '../../../../reaction/components/List';
@@ -197,6 +198,7 @@ const CommentListItem = ({
             avatarFileId: userObject.data.avatarFileId,
             avatarCustomUrl: userObject.data?.avatarCustomUrl,
             isBrand: userObject.data?.isBrand,
+            tags: userObject.data?.tags,
           };
 
           return {
@@ -381,16 +383,25 @@ const CommentListItem = ({
                 {user?.isBrand && <BrandBadge width={16} height={16} />}
               </View>
             </TouchableOpacity>
-            {targetType === 'community' && targetId && (
-              // eslint-disable-next-line react-native/no-inline-styles
-              <View style={{ marginVertical: 6 }}>
+            {targetType === 'community' && targetId ? (
+              <View style={styles.badges}>
                 <ModeratorBadgeElement
                   pageID={PageID.WildCardPage}
                   communityId={targetId}
                   userId={user?.userId}
                   componentID={ComponentID.post_content}
                 />
+                <UserTagBadges
+                  user={user}
+                  componentId={ComponentID.post_content}
+                />
               </View>
+            ) : (
+              <UserTagBadges
+                user={user}
+                componentId={ComponentID.post_content}
+                style={styles.badges}
+              />
             )}
             {textComment && (
               <LinkPreview

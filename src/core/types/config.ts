@@ -1,6 +1,13 @@
 import uikit_config from '../../../uikit.config.json';
 
-export type IConfigRaw = typeof uikit_config;
+export type IConfigRaw = typeof uikit_config & {
+  /**
+   * IDs of the user tags to show as badges next to a user, copied from Tag
+   * management in the console. Other tags are never shown. The badge's name and
+   * colors come from the tag.
+   */
+  user_tag_badges?: string[];
+};
 
 export interface UIKitElementConfig {
   // Common fields
@@ -41,6 +48,7 @@ export interface IUIKitConfig {
   preferred_theme: 'dark' | 'light' | 'default';
   globalTheme: Record<string, any>;
   excludes: string[];
+  userTagBadges?: string[];
   getConfig: (id: string) => any;
   getDefaultConfig: (id: string) => any;
   getUiKitConfig?: ({

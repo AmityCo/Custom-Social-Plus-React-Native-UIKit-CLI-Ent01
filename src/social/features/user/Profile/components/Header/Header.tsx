@@ -1,6 +1,7 @@
 import { View, TouchableOpacity, TextLayoutLine } from 'react-native';
 import Avatar from '../../../../../components/Avatar';
 import { BrandBadge } from '../../../../../elements/BrandBadge';
+import { UserTagBadges } from '../../../../../elements/UserTagBadges';
 import { Typography } from '../../../../../../core/components/Typography/Typography';
 import { useEffect, useState } from 'react';
 import { useHeader } from './hooks/useHeader';
@@ -94,6 +95,7 @@ export function Header({ user, inline }: HeaderProps) {
               <BrandBadge width={badgeSize} height={badgeSize} />
             </View>
           )}
+          <UserTagBadges user={user} style={styles.userTagBadges} />
         </View>
         {inline && (
           <Menu userId={user?.userId} displayName={user?.displayName} />

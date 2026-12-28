@@ -14,6 +14,7 @@ import { ComponentID, ElementID, PageID } from '../../../../enums';
 import AvatarElement from '../../../../elements/CommonElements/AvatarElement';
 import ModeratorBadgeElement from '../../../../elements/ModeratorBadgeElement/ModeratorBadgeElement';
 import { BrandBadge } from '../../../../elements/BrandBadge';
+import { UserTagBadges } from '../../../../elements/UserTagBadges';
 import AmityPostEngagementActionsComponent from '../EngagementActions';
 
 import { useAmityComponent, useUser, isModerator } from '../../../../hooks';
@@ -275,6 +276,15 @@ const AmityPostContentComponent: FC<AmityPostContentComponentProps> = ({
                     </Text>
                   </View>
                 )}
+                <UserTagBadges
+                  user={creator}
+                  pageId={pageId}
+                  componentId={componentId}
+                >
+                  <Text allowFontScaling={false} style={styles.dot}>
+                    ·
+                  </Text>
+                </UserTagBadges>
                 <TimestampElement
                   createdAt={createdAt}
                   style={styles.headerTextTime}

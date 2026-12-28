@@ -9,6 +9,7 @@ interface IUIKitConfig {
   preferred_theme: 'light' | 'dark' | 'default';
   globalTheme: Record<string, any>;
   excludes: string[];
+  userTagBadges?: string[];
   getConfig: (key: string) => any;
   getDefaultConfig: (key: string) => any;
   getUiKitConfig: (arg: IUIKitConfigOptions) => UIKitElementConfig | undefined;
@@ -18,6 +19,7 @@ const useConfig = (): IUIKitConfig => {
     preferred_theme,
     globalTheme,
     excludes,
+    userTagBadges,
     getConfig,
     getUiKitConfig,
     getDefaultConfig,
@@ -27,6 +29,7 @@ const useConfig = (): IUIKitConfig => {
     preferred_theme,
     globalTheme,
     excludes,
+    userTagBadges,
     getConfig,
     getUiKitConfig,
     getDefaultConfig,

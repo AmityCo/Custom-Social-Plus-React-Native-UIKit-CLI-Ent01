@@ -111,6 +111,7 @@ export enum ElementID {
   back_button = 'back_button',
   menu_button = 'menu_button',
   moderator_badge = 'moderator_badge',
+  user_tag_badge = 'user_tag_badge',
   timestamp = 'timestamp',
   post_content_view_count = 'post_content_view_count',
   reaction_button = 'reaction_button',

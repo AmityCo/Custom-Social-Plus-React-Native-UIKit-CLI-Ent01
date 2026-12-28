@@ -310,6 +310,14 @@ export default function App() {
 }
 ```
 
+#### Showing user tags as badges
+
+To show a user tag as a badge under the user's name on posts, comments, replies and profiles, add its ID to `uikit.config.json`. Copy the ID from Tag management in the console. The badge uses the tag's name and colors, so you can change those in the console without a new app release. Tags that aren't listed are never shown.
+
+```json
+"user_tag_badges": ["TAG_ID"]
+```
+
 ### Using Theme
 
 #### Using the default theme

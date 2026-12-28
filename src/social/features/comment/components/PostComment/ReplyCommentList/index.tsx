@@ -36,6 +36,7 @@ import type { MyMD3Theme } from '../../../../../../core/providers/AmityUIKitProv
 import { IMentionPosition } from '../../../../../../core/types';
 import ModeratorBadgeElement from '../../../../../elements/ModeratorBadgeElement/ModeratorBadgeElement';
 import { BrandBadge } from '../../../../../elements/BrandBadge';
+import { UserTagBadges } from '../../../../../elements/UserTagBadges';
 import { ComponentID, PageID } from '../../../../../enums';
 import AmityReactionListComponent from '../../../../reaction/components/List';
 import RenderTextWithMention from '../../../../../components/RenderTextWithMention/RenderTextWithMention';
@@ -265,16 +266,25 @@ const ReplyCommentList = ({
                 {user?.isBrand && <BrandBadge width={16} height={16} />}
               </View>
             </TouchableOpacity>
-            {targetType === 'community' && targetId && (
-              // eslint-disable-next-line react-native/no-inline-styles
-              <View style={{ marginVertical: 6 }}>
+            {targetType === 'community' && targetId ? (
+              <View style={styles.badges}>
                 <ModeratorBadgeElement
                   communityId={targetId}
                   userId={user?.userId}
                   pageID={PageID.WildCardPage}
                   componentID={ComponentID.post_content}
                 />
+                <UserTagBadges
+                  user={user}
+                  componentId={ComponentID.post_content}
+                />
               </View>
+            ) : (
+              <UserTagBadges
+                user={user}
+                componentId={ComponentID.post_content}
+                style={styles.badges}
+              />
             )}
             {textComment && (
               <RenderTextWithMention

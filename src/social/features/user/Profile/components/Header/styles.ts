@@ -39,6 +39,9 @@ export const useStyles = (
       top: params.badgeTop,
       left: params.badgeLeft,
     },
+    userTagBadges: {
+      marginTop: 4,
+    },
     descriptionContainer: {
       paddingHorizontal: 16,
       paddingVertical: 8,

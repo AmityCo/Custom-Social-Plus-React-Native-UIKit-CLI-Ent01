@@ -173,6 +173,10 @@ export const useStyles = () => {
       alignItems: 'center',
       gap: 4,
     },
+    badges: {
+      marginVertical: 6,
+      gap: 4,
+    },
   });
 
   return styles;
