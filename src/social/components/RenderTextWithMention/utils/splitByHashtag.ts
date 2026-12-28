@@ -6,9 +6,8 @@ export type HashtagPart = {
 };
 
 /**
- * Splits text into the post's saved hashtags and everything between them.
- * Like the web, a #word that wasn't saved with the post stays plain text, and
- * case counts: to the server, #Happy and #happy are two different hashtags.
+ * Splits text into the given hashtags and everything between them. Case counts,
+ * and a #word that isn't in the list, such as one inside a link, stays text.
  */
 export function splitByHashtag(
   text: string,
@@ -16,12 +15,12 @@ export function splitByHashtag(
 ): HashtagPart[] {
   if (!text || hashtags.length === 0) return [{ text, isHashtag: false }];
 
-  const savedTags = new Set(hashtags);
+  const tags = new Set(hashtags);
   const parts: HashtagPart[] = [];
   let position = 0;
 
   for (const match of text.matchAll(createHashtagRegex())) {
-    if (!savedTags.has(match[1])) continue;
+    if (!tags.has(match[1])) continue;
     if (match.index > position) {
       parts.push({ text: text.slice(position, match.index), isHashtag: false });
     }

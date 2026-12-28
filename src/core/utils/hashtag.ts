@@ -42,14 +42,26 @@ export const getHashtagTexts = (hashtags: Amity.Hashtag[]): string[] => [
 ];
 
 /**
- * The tag names saved on a post. The server doesn't read them from the text, so
- * a tag that isn't here can't be found by a search.
+ * The tag names in a post's text, without repeats. Read from the text, not from
+ * `post.hashtags`: posts made by older apps, or through the API, often have none
+ * saved.
  */
-export function getPostHashtags(
-  post?: Pick<Amity.Post, 'hashtags' | 'metadata'>
-): string[] {
-  const fromMetadata = Array.isArray(post?.metadata?.hashtags)
-    ? getHashtagTexts(post.metadata.hashtags)
-    : [];
-  return [...new Set([...(post?.hashtags ?? []), ...fromMetadata])];
+export const getTextHashtags = (text?: string): string[] =>
+  getHashtagTexts(extractHashtags(text ?? '', Infinity));
+
+/**
+ * How well a text answers a "#tag" search, ignoring case: 'exact' when it has
+ * that hashtag, 'prefix' when it only has longer ones (#Sydney finds
+ * #SydneyEats), null when it has neither.
+ */
+export function matchHashtag(
+  text: string | undefined,
+  keyword: string
+): 'exact' | 'prefix' | null {
+  const term = keyword.trim().replace(/^#/, '').toLowerCase();
+  if (!term) return null;
+
+  const tags = getTextHashtags(text).map((tag) => tag.toLowerCase());
+  if (tags.includes(term)) return 'exact';
+  return tags.some((tag) => tag.startsWith(term)) ? 'prefix' : null;
 }

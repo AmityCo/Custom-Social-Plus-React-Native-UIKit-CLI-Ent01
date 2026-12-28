@@ -6,7 +6,7 @@ const found = (text: string, hashtags?: string[]) =>
     .map((part) => part.text);
 
 describe('splitByHashtag', () => {
-  it('returns the whole text when the post has no saved hashtags', () => {
+  it('returns the whole text when there are no hashtags to split out', () => {
     expect(splitByHashtag('Hi #happy', [])).toEqual([
       { text: 'Hi #happy', isHashtag: false },
     ]);
@@ -15,7 +15,7 @@ describe('splitByHashtag', () => {
     ]);
   });
 
-  it('splits out saved hashtags and leaves others as text', () => {
+  it('splits out the given hashtags and leaves others as text', () => {
     expect(splitByHashtag('Hi #happy and #sad.', ['happy'])).toEqual([
       { text: 'Hi ', isHashtag: false },
       { text: '#happy', isHashtag: true },

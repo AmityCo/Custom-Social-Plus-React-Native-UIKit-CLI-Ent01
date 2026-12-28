@@ -47,7 +47,7 @@ const PostContent: React.FC<IPostContent> = ({
   const pollKey = (poll: { pollId: string }) => poll.pollId;
 
   const { apiRegion } = useAuth();
-  const { hashtags, onPressHashtag } = usePostHashtags(post);
+  const { hashtags, onPressHashtag } = usePostHashtags(textPost);
   const [imagePosts, setImagePosts] = useState<string[]>([]);
   const [videoPosts, setVideoPosts] = useState<IVideoPost[]>([]);
   const [pollIds, setPollIds] = useState<{ pollId: string }[]>([]);

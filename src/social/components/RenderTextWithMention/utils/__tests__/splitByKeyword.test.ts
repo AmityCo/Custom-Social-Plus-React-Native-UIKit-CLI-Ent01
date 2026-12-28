@@ -47,10 +47,10 @@ describe('splitByKeyword', () => {
     expect(matches('a.b and axb', 'a.b')).toEqual(['a.b']);
   });
 
-  it('highlights only an exact hashtag for a # keyword', () => {
-    expect(matches('#hospital #hospitality hospital', '#Hospital')).toEqual([
-      '#hospital',
-    ]);
+  it('highlights the start of each matching hashtag for a # keyword', () => {
+    expect(
+      matches('#hospital #hospitality #myhospital hospital', '#Hospital')
+    ).toEqual(['#hospital', '#hospital']);
   });
 
   it('highlights a plain keyword inside a hashtag', () => {

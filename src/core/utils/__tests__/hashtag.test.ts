@@ -1,4 +1,9 @@
-import { extractHashtags, getHashtagTexts, getPostHashtags } from '../hashtag';
+import {
+  extractHashtags,
+  getHashtagTexts,
+  getTextHashtags,
+  matchHashtag,
+} from '../hashtag';
 
 const tags = (text: string) => extractHashtags(text).map((tag) => tag.text);
 
@@ -59,14 +64,37 @@ describe('getHashtagTexts', () => {
   });
 });
 
-describe('getPostHashtags', () => {
-  it('reads both the saved list and the metadata, without repeats', () => {
-    const metadata = { hashtags: extractHashtags('#a #b') };
-    expect(getPostHashtags({ hashtags: ['a'], metadata })).toEqual(['a', 'b']);
+describe('getTextHashtags', () => {
+  it('reads every tag in the text, without repeats or a limit', () => {
+    expect(getTextHashtags('So good. #Foodie #SydneyEats #Foodie')).toEqual([
+      'Foodie',
+      'SydneyEats',
+    ]);
+    const many = Array.from({ length: 35 }, (_, i) => `#tag${i}`).join(' ');
+    expect(getTextHashtags(many)).toHaveLength(35);
   });
 
-  it('copes with a missing post or unexpected metadata', () => {
-    expect(getPostHashtags(undefined)).toEqual([]);
-    expect(getPostHashtags({ metadata: { hashtags: 'a' } })).toEqual([]);
+  it('copes with a post without text', () => {
+    expect(getTextHashtags(undefined)).toEqual([]);
+  });
+});
+
+describe('matchHashtag', () => {
+  it('finds exactly that tag, ignoring case and spaces around the keyword', () => {
+    expect(matchHashtag('Hi #Sydney', '#Sydney')).toBe('exact');
+    expect(matchHashtag('Hi #Sydney', ' #sydney ')).toBe('exact');
+    expect(matchHashtag('#SydneyEats #Sydney', '#Sydney')).toBe('exact');
+  });
+
+  it('finds longer tags that start with the keyword', () => {
+    expect(matchHashtag('Yum #SydneyEats', '#Sydney')).toBe('prefix');
+    expect(matchHashtag('Yum #VisitSydney', '#Sydney')).toBeNull();
+  });
+
+  it('ignores the word without a #, a # inside a link, and no text', () => {
+    expect(matchHashtag('I love Sydney', '#Sydney')).toBeNull();
+    expect(matchHashtag('https://social.plus/#Sydney', '#Sydney')).toBeNull();
+    expect(matchHashtag(undefined, '#Sydney')).toBeNull();
+    expect(matchHashtag('Hi #Sydney', '#')).toBeNull();
   });
 });

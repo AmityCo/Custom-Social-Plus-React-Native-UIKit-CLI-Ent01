@@ -43,13 +43,13 @@ function findWordMatches(text: string, keyword: string): Range[] {
 }
 
 /**
- * Like the web: `#tag` highlights a hashtag that is exactly that tag, and any
- * other keyword highlights its first appearance inside the tag.
+ * Like the web: `#tag` highlights the start of a hashtag that begins with it,
+ * and any other keyword highlights its first appearance inside the tag.
  */
 function findHashtagMatch(hashtag: string, keyword: string): Range | null {
   if (keyword.startsWith('#')) {
-    return hashtag.toLowerCase() === keyword.toLowerCase()
-      ? [0, hashtag.length]
+    return hashtag.toLowerCase().startsWith(keyword.toLowerCase())
+      ? [0, keyword.length]
       : null;
   }
 

@@ -118,7 +118,8 @@ const RenderTextWithMention: React.FC<IrenderTextWithMention> = ({
         );
       }
       // Already the results of this hashtag, so a tap opens the post instead.
-      const isCurrentSearch = part.text === keyword?.trim();
+      const isCurrentSearch =
+        part.text.toLowerCase() === keyword?.trim().toLowerCase();
       return (
         <RNText
           key={`hashtag-${i}`}

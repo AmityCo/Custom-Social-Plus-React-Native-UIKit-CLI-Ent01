@@ -2,15 +2,15 @@ import { useCallback, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../../../core/routes/RouteParamList';
-import { getPostHashtags } from '../../../../core/utils/hashtag';
+import { getTextHashtags } from '../../../../core/utils/hashtag';
 import { useBehaviour } from '../../../providers/BehaviourProvider';
 
-export function usePostHashtags(post?: Amity.Post) {
+export function usePostHashtags(text?: string) {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { AmityPostContentComponentBehavior } = useBehaviour();
 
-  const hashtags = useMemo(() => getPostHashtags(post), [post]);
+  const hashtags = useMemo(() => getTextHashtags(text), [text]);
 
   const onPressHashtag = useCallback(
     (hashtag: string) => {
