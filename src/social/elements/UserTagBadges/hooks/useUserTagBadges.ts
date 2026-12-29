@@ -2,9 +2,8 @@ import { Client } from '@amityco/ts-sdk-react-native';
 import { useQueries } from '@tanstack/react-query';
 import useConfig from '../../../hooks/useConfig';
 import {
-  getBadgeKey,
   getBadgeTags,
-  getEarnedJoinBadges,
+  getEarnedFounderBadges,
   UserTag,
 } from '../utils/getBadgeTags';
 
@@ -43,13 +42,24 @@ const fetchUserTag = async (userId: string, tagId: string) =>
   (await fetchUserTags(userId)).find((tag) => tag._id === tagId) ?? null;
 
 /**
+ * For a tag that the user doesn't have. Only admins can open a tag by its ID,
+ * but searching for users who have it also sends the tag itself.
+ */
+const fetchTag = async (tagId: string) => {
+  const { data } = await Client.getActiveClient().http.get<{
+    tags?: UserTag[];
+  }>(`/api/v3/users?tagIds[]=${encodeURIComponent(tagId)}&options[limit]=1`);
+  return data.tags?.find((tag) => tag._id === tagId) ?? null;
+};
+
+/**
  * The tags to show as the user's badges: their own that have `badge:Name` in the
- * description, and the ones from `user_join_badges` in the UIKit config for when
+ * description, and the ones from `user_founder_badges` in the UIKit config for when
  * they joined. Each tag is fetched once, not once per user. A deleted user has
  * no badges.
  */
 export const useUserTagBadges = (creator?: BadgeUser | null): UserTag[] => {
-  const { userJoinBadges = [] } = useConfig();
+  const { userFounderBadges: founderBadges = [] } = useConfig();
   const user = creator?.isDeleted ? null : creator;
   const assignments = (user?.tags ?? []) as unknown as UserTagAssignment[];
 
@@ -61,17 +71,18 @@ export const useUserTagBadges = (creator?: BadgeUser | null): UserTag[] => {
     })),
   }).map(({ data }) => data);
 
-  const joinTags = useQueries({
-    queries: getEarnedJoinBadges(userJoinBadges, user?.createdAt).map(
-      ({ badge, tag_user_id }) => ({
-        queryKey: ['asc-uikit', 'UserTags', tag_user_id],
-        queryFn: () => fetchUserTags(tag_user_id),
+  const founderTags = useQueries({
+    queries: getEarnedFounderBadges(founderBadges, user?.createdAt).map(
+      ({ tag_id }) => ({
+        queryKey: ['asc-uikit', 'FounderBadgeTag', tag_id],
+        queryFn: () => fetchTag(tag_id),
         staleTime: STALE_TIME_5_MINUTES,
-        select: (tags: UserTag[]) =>
-          tags.filter((tag) => getBadgeKey(tag) === badge.trim().toLowerCase()),
       })
     ),
-  }).flatMap(({ data }) => data ?? []);
+  }).map(({ data }) => data);
 
-  return getBadgeTags([...ownTags, ...joinTags]);
+  return getBadgeTags(
+    [...ownTags, ...founderTags],
+    founderBadges.map(({ tag_id }) => tag_id)
+  );
 };

@@ -70,7 +70,7 @@ export const ConfigProvider = ({ children, configs }: IConfigProviderProps) => {
 
   const globalTheme = configs.theme;
   const excludes = configs.excludes;
-  const userJoinBadges = configs.user_join_badges;
+  const userFounderBadges = configs.user_founder_badges;
   const preferred_theme = configs.preferred_theme as
     | 'light'
     | 'dark'
@@ -82,7 +82,7 @@ export const ConfigProvider = ({ children, configs }: IConfigProviderProps) => {
         preferred_theme,
         globalTheme,
         excludes,
-        userJoinBadges,
+        userFounderBadges,
         getConfig,
         getUiKitConfig,
         getDefaultConfig,
