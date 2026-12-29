@@ -7,10 +7,16 @@ export const styles = StyleSheet.create({
     flexShrink: 1,
     gap: 4,
   },
+  wrap: {
+    flexWrap: 'wrap',
+  },
   badge: {
     flexShrink: 1,
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 20,
+  },
+  more: {
+    flexShrink: 0,
   },
 });

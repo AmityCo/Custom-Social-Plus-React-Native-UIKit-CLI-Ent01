@@ -113,6 +113,8 @@ const AmityPostCommentComponent: FC<AmityPostCommentComponentType> = ({
         avatarCustomUrl: item.creator?.avatarCustomUrl,
         isBrand: item.creator?.isBrand,
         tags: item.creator?.tags,
+        createdAt: item.creator?.createdAt,
+        isDeleted: item.creator?.isDeleted,
       };
 
       return {

@@ -14,4 +14,6 @@ export interface UserInterface {
   avatarCustomUrl?: string;
   isBrand?: boolean;
   tags?: Amity.User['tags'];
+  createdAt?: string;
+  isDeleted?: boolean;
 }

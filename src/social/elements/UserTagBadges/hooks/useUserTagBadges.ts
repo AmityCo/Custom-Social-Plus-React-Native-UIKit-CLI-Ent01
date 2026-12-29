@@ -1,47 +1,77 @@
 import { Client } from '@amityco/ts-sdk-react-native';
 import { useQueries } from '@tanstack/react-query';
 import useConfig from '../../../hooks/useConfig';
-import { getBadgeTags, UserTag } from '../utils/getBadgeTags';
+import {
+  getBadgeKey,
+  getBadgeTags,
+  getEarnedJoinBadges,
+  UserTag,
+} from '../utils/getBadgeTags';
 
 const STALE_TIME_5_MINUTES = 5 * 60 * 1000;
 
 /** What the server sends in `user.tags`. The SDK types it as `string[]`. */
 type UserTagAssignment = { tagId: string; assignedAt: string };
 
-export type TaggedUser = Pick<Amity.User, 'userId' | 'tags'>;
+export type BadgeUser = Pick<Amity.User, 'userId' | 'tags'> & {
+  createdAt?: string;
+  isDeleted?: boolean;
+};
+
+const requests = new Map<string, Promise<UserTag[]>>();
 
 /**
  * A user in a feed only carries the IDs of their tags, and the tag endpoints
- * are for admins. The user endpoint is the one that also sends the name and
- * colors, which the SDK leaves out, so this calls it directly.
+ * are for admins. The user endpoint is the one that also sends the name,
+ * description and colors, which the SDK leaves out, so this calls it directly.
+ * Looking up several tags of one user at once makes one request.
  */
-const fetchUserTag = async (
-  userId: string,
-  tagId: string
-): Promise<UserTag | null> => {
-  const { data } = await Client.getActiveClient().http.get<{
-    tags?: UserTag[];
-  }>(`/api/v3/users/${encodeURIComponent(userId)}`);
-  return data.tags?.find((tag) => tag._id === tagId) ?? null;
+const fetchUserTags = (userId: string) => {
+  const request =
+    requests.get(userId) ??
+    Client.getActiveClient()
+      .http.get<{ tags?: UserTag[] }>(
+        `/api/v3/users/${encodeURIComponent(userId)}`
+      )
+      .then(({ data }) => data.tags ?? [])
+      .finally(() => requests.delete(userId));
+  requests.set(userId, request);
+  return request;
 };
 
+const fetchUserTag = async (userId: string, tagId: string) =>
+  (await fetchUserTags(userId)).find((tag) => tag._id === tagId) ?? null;
+
 /**
- * The user's tags that `user_tag_badges` in the UIKit config allows as badges.
- * Each tag is fetched once, not once per user.
+ * The tags to show as the user's badges: their own that have `badge:Name` in the
+ * description, and the ones from `user_join_badges` in the UIKit config for when
+ * they joined. Each tag is fetched once, not once per user. A deleted user has
+ * no badges.
  */
-export const useUserTagBadges = (user?: TaggedUser | null): UserTag[] => {
-  const { userTagBadges: badgeIds = [] } = useConfig();
+export const useUserTagBadges = (creator?: BadgeUser | null): UserTag[] => {
+  const { userJoinBadges = [] } = useConfig();
+  const user = creator?.isDeleted ? null : creator;
   const assignments = (user?.tags ?? []) as unknown as UserTagAssignment[];
 
-  const tags = useQueries({
-    queries: (user && badgeIds.length > 0 ? assignments : []).map(
-      ({ tagId }) => ({
-        queryKey: ['asc-uikit', 'UserTag', tagId],
-        queryFn: () => fetchUserTag(user!.userId, tagId),
-        staleTime: STALE_TIME_5_MINUTES,
-      })
-    ),
+  const ownTags = useQueries({
+    queries: assignments.map(({ tagId }) => ({
+      queryKey: ['asc-uikit', 'UserTag', tagId],
+      queryFn: () => fetchUserTag(user!.userId, tagId),
+      staleTime: STALE_TIME_5_MINUTES,
+    })),
   }).map(({ data }) => data);
 
-  return getBadgeTags(tags, badgeIds);
+  const joinTags = useQueries({
+    queries: getEarnedJoinBadges(userJoinBadges, user?.createdAt).map(
+      ({ badge, tag_user_id }) => ({
+        queryKey: ['asc-uikit', 'UserTags', tag_user_id],
+        queryFn: () => fetchUserTags(tag_user_id),
+        staleTime: STALE_TIME_5_MINUTES,
+        select: (tags: UserTag[]) =>
+          tags.filter((tag) => getBadgeKey(tag) === badge.trim().toLowerCase()),
+      })
+    ),
+  }).flatMap(({ data }) => data ?? []);
+
+  return getBadgeTags([...ownTags, ...joinTags]);
 };

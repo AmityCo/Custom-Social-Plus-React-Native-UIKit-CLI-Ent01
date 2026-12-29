@@ -95,7 +95,7 @@ export function Header({ user, inline }: HeaderProps) {
               <BrandBadge width={badgeSize} height={badgeSize} />
             </View>
           )}
-          <UserTagBadges user={user} style={styles.userTagBadges} />
+          <UserTagBadges user={user} style={styles.userTagBadges} showAll />
         </View>
         {inline && (
           <Menu userId={user?.userId} displayName={user?.displayName} />

@@ -199,6 +199,8 @@ const CommentListItem = ({
             avatarCustomUrl: userObject.data?.avatarCustomUrl,
             isBrand: userObject.data?.isBrand,
             tags: userObject.data?.tags,
+            createdAt: userObject.data?.createdAt,
+            isDeleted: userObject.data?.isDeleted,
           };
 
           return {

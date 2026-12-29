@@ -1,12 +1,22 @@
 import uikit_config from '../../../uikit.config.json';
 
-export type IConfigRaw = typeof uikit_config & {
+/** Shows a tag as a badge on everyone whose account was created in a period. */
+export type JoinBadge = {
+  /** What the badge's tag has after `badge:` in its description. */
+  badge: string;
   /**
-   * IDs of the user tags to show as badges next to a user, copied from Tag
-   * management in the console. Other tags are never shown. The badge's name and
-   * colors come from the tag.
+   * An account that always has the tag. Apps can't look up a tag by itself, so
+   * the badge's name and colors are read from this user.
    */
-  user_tag_badges?: string[];
+  tag_user_id: string;
+  /** ISO date with a time zone, such as `2027-02-01T00:00:00Z`. */
+  joined_from: string;
+  /** Not included, so `2027-03-01T00:00:00Z` ends with February. */
+  joined_before: string;
+};
+
+export type IConfigRaw = typeof uikit_config & {
+  user_join_badges?: JoinBadge[];
 };
 
 export interface UIKitElementConfig {
@@ -48,7 +58,7 @@ export interface IUIKitConfig {
   preferred_theme: 'dark' | 'light' | 'default';
   globalTheme: Record<string, any>;
   excludes: string[];
-  userTagBadges?: string[];
+  userJoinBadges?: JoinBadge[];
   getConfig: (id: string) => any;
   getDefaultConfig: (id: string) => any;
   getUiKitConfig?: ({

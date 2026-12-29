@@ -312,11 +312,38 @@ export default function App() {
 
 #### Showing user tags as badges
 
-To show a user tag as a badge under the user's name on posts, comments, replies and profiles, add its ID to `uikit.config.json`. Copy the ID from Tag management in the console. The badge uses the tag's name and colors, so you can change those in the console without a new app release. Tags that aren't listed are never shown.
+A user tag can show as a badge under the user's name on posts, comments, replies and profiles. There is nothing to set up in the app: in the console, go to Users > Tag management and end the tag's description with `badge:` and the badge's name, for example:
+
+```
+For our first members badge:Founder
+```
+
+- The badge shows the tag's name and colors. Tags without `badge:` in their description are never shown.
+- To replace a badge's tag, put the same `badge:Founder` in the new tag's description. A user who has both tags sees only the newest.
+- Posts, comments and replies show a user's first two badges and "+N", or only the first in posts by a moderator. The profile shows all of them.
+
+#### Giving a badge to everyone who joined in a period
+
+A tag can also show on every user whose social.plus account was created in a period, without assigning it to them:
+
+1. In the console, create the tag with `badge:Founder` in its description, and assign it to one account that you will keep, such as your official account.
+2. Add this to `uikit.config.json`, with that account's user ID as `tag_user_id`:
 
 ```json
-"user_tag_badges": ["TAG_ID"]
+"user_join_badges": [
+  {
+    "badge": "Founder",
+    "tag_user_id": "YOUR_ACCOUNT_USER_ID",
+    "joined_from": "2027-02-01T00:00:00Z",
+    "joined_before": "2027-03-01T00:00:00Z"
+  }
+]
 ```
+
+- The badge shows the tag's name and colors, so you can change them in the console without releasing the app.
+- Keep the tag assigned to that account. Without it, the badge no longer shows on the users who joined in the period.
+- `joined_before` is not included, so this example covers February 2027. `Z` is UTC; use an offset such as `-05:00` for another time zone.
+- To give the badge to anyone else, assign the same tag to them.
 
 ### Using Theme
 

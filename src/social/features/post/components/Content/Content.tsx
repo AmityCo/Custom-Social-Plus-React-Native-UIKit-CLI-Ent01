@@ -280,6 +280,7 @@ const AmityPostContentComponent: FC<AmityPostContentComponentProps> = ({
                   user={creator}
                   pageId={pageId}
                   componentId={componentId}
+                  max={isCommunityModerator ? 1 : 2}
                 >
                   <Text allowFontScaling={false} style={styles.dot}>
                     ·
