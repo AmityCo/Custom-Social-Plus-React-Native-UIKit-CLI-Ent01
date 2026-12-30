@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 
 import {
   View,
@@ -25,18 +25,18 @@ import {
 } from '../../../../../../core/legacy/comment';
 import { Pressable } from 'react-native';
 import useAuth from '../../../../../../core/hooks/useAuth';
+import { useSyncedText } from '../../../../../../core/hooks/useSyncedText';
 import { useTimeDifference } from '../../../../../hooks/useTimeDifference';
 import { useGlobalBehavior } from '../../../../../hooks/useGlobalBehavior';
-import {
-  isReportTarget,
-  unReportTargetById,
-} from '../../../../../../core/legacy/feed';
+import { unReportTargetById } from '../../../../../../core/legacy/feed';
+import Skeleton from '../../../../../../core/components/Skeleton/Skeleton';
 import EditCommentModal from '../../../../../components/legacy/EditCommentModal';
 import { useTheme } from 'react-native-paper';
 import type { MyMD3Theme } from '../../../../../../core/providers/AmityUIKitProvider';
 import { IMentionPosition } from '../../../../../../core/types';
 import ModeratorBadgeElement from '../../../../../elements/ModeratorBadgeElement/ModeratorBadgeElement';
 import { BrandBadge } from '../../../../../elements/BrandBadge';
+import { UserTagBadges } from '../../../../../elements/UserTagBadges';
 import { ComponentID, PageID } from '../../../../../enums';
 import AmityReactionListComponent from '../../../../reaction/components/List';
 import RenderTextWithMention from '../../../../../components/RenderTextWithMention/RenderTextWithMention';
@@ -48,6 +48,7 @@ import { RootStackParamList } from '../../../../../../core/routes/RouteParamList
 import { Text } from '../../../../../../core/components/Text';
 import {
   ContentReportReason,
+  useCommentReportedByMe,
   useReportReasonSheet,
 } from '../../../../report/ContentReportReason';
 import { ReportContentType } from '../../../../../types';
@@ -87,7 +88,6 @@ const ReplyCommentList = ({
     createdAt,
     reactions,
     myReactions,
-    childrenComment,
     editedAt,
     mentionPosition,
     targetType,
@@ -106,10 +106,15 @@ const ReplyCommentList = ({
     reactions.like ? reactions.like : 0
   );
   const { client, apiRegion } = useAuth();
-  const [textComment, setTextComment] = useState<string>(data.text);
+  const [textComment, setTextComment] = useSyncedText(data?.text);
   const [isVisible, setIsVisible] = useState(false);
   const [isReactionListVisible, setIsReactionListVisible] = useState(false);
-  const [isReportByMe, setIsReportByMe] = useState<boolean>(false);
+  const {
+    isReportedByMe: isReportByMe,
+    isCheckingReportedByMe,
+    checkReportedByMe,
+    setIsReportedByMe: setIsReportByMe,
+  } = useCommentReportedByMe(commentId);
   const {
     isReportReasonVisible,
     openReportReason,
@@ -124,6 +129,8 @@ const ReplyCommentList = ({
 
   const openModal = () => {
     setIsVisible(true);
+    // Report or Unreport is decided now, not when the row appeared.
+    if (user?.userId !== (client as Amity.Client).userId) checkReportedByMe();
   };
 
   const closeModal = () => {
@@ -133,17 +140,6 @@ const ReplyCommentList = ({
       useNativeDriver: true,
     }).start(() => setIsVisible(false));
   };
-  const checkIsReport = async () => {
-    const isReport = await isReportTarget('comment', commentId);
-    if (isReport) {
-      setIsReportByMe(true);
-    }
-  };
-
-  useEffect(() => {
-    checkIsReport();
-  }, [childrenComment]);
-
   const addReactionToComment: () => Promise<void> = async () => {
     if (isLike && likeReaction) {
       setLikeReaction(likeReaction - 1);
@@ -270,16 +266,25 @@ const ReplyCommentList = ({
                 {user?.isBrand && <BrandBadge width={16} height={16} />}
               </View>
             </TouchableOpacity>
-            {targetType === 'community' && targetId && (
-              // eslint-disable-next-line react-native/no-inline-styles
-              <View style={{ marginVertical: 6 }}>
+            {targetType === 'community' && targetId ? (
+              <View style={styles.badges}>
                 <ModeratorBadgeElement
                   communityId={targetId}
                   userId={user?.userId}
                   pageID={PageID.WildCardPage}
                   componentID={ComponentID.post_content}
                 />
+                <UserTagBadges
+                  user={user}
+                  componentId={ComponentID.post_content}
+                />
               </View>
+            ) : (
+              <UserTagBadges
+                user={user}
+                componentId={ComponentID.post_content}
+                style={styles.badges}
+              />
             )}
             {textComment && (
               <RenderTextWithMention
@@ -392,6 +397,17 @@ const ReplyCommentList = ({
                     Delete reply
                   </Text>
                 </TouchableOpacity>
+              </View>
+            ) : isCheckingReportedByMe ? (
+              // Holds the row until the check answers, so Report can't be
+              // tapped on an out-of-date answer.
+              <View
+                style={[styles.modalRow, styles.modalRowPlaceholder]}
+                accessible
+                accessibilityLabel="Loading"
+              >
+                <Skeleton.Circle width={20} height={20} />
+                <Skeleton.Line width={120} height={12} />
               </View>
             ) : (
               <TouchableOpacity

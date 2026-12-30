@@ -128,6 +128,10 @@ export const useStyles = () => {
       padding: 5,
       marginVertical: 8,
     },
+    // Icon and label stand-ins while the menu checks the report state.
+    modalRowPlaceholder: {
+      gap: 6,
+    },
     deleteText: {
       paddingLeft: 12,
       fontWeight: '600',
@@ -162,6 +166,10 @@ export const useStyles = () => {
     displayNameRow: {
       flexDirection: 'row',
       alignItems: 'center',
+      gap: 4,
+    },
+    badges: {
+      marginVertical: 6,
       gap: 4,
     },
   });

@@ -1,7 +1,7 @@
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { FC, memo, useCallback } from 'react';
 import { SvgXml } from 'react-native-svg';
-import { arrowBack } from '../../../../../core/assets/icons';
+import { close } from '../../../../../core/assets/icons';
 
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -16,6 +16,7 @@ import { ComponentID, ElementID, PageID } from '../../../../enums/enumUIKitID';
 import { useBehaviour } from '../../../../providers/BehaviourProvider';
 import AmityCreatePostMenuComponent from '../CreatePostMenu';
 import TextKeyElement from '../../../../elements/TextKeyElement/TextKeyElement';
+import { NotificationTrayButton } from '../../../../elements/NotificationTrayButton';
 import { usePopup } from '../../../../hooks/usePopup';
 import Popup from '../../../../components/PopupMenu/PopupMenu';
 import useAuth from '../../../../../core/hooks/useAuth';
@@ -197,7 +198,9 @@ const AmitySocialHomeTopNavigationComponent: FC<
               <SvgXml
                 width="24"
                 height="24"
-                xml={arrowBack()}
+                // A close icon, not a back arrow: the social home page is the
+                // first screen, so this leaves the UIKit rather than going back.
+                xml={close()}
                 color={theme.colors.base}
               />
             </TouchableOpacity>
@@ -211,6 +214,7 @@ const AmitySocialHomeTopNavigationComponent: FC<
         </View>
 
         <View style={styles.flexContainer}>
+          <NotificationTrayButton pageId={pageId} componentId={componentId} />
           <TouchableOpacity
             style={styles.iconBtn}
             onPress={onPressSearch}

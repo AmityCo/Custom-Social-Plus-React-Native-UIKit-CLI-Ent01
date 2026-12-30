@@ -28,6 +28,7 @@ import {
   AmityPostTargetSelectionPage,
   AmityReactionListComponent,
   AmityUserSearchResultComponent,
+  AmityPostSearchResultComponent,
   AmityMyCommunitiesSearchPage,
   AmityExploreComponent,
   AmityAllCategoriesPage,
@@ -61,6 +62,7 @@ import {
   AmityCreateProfilePage,
   AmityUserRelationshipPage,
   AmityBlockedUsersPage,
+  AmityNotificationTrayPage,
   VisitorUsageLimit,
 } from './social';
 
@@ -115,6 +117,7 @@ export {
   AmityPostTargetSelectionPage,
   AmityReactionListComponent,
   AmityUserSearchResultComponent,
+  AmityPostSearchResultComponent,
   AmityMyCommunitiesSearchPage,
   AmityPostComposerMode,
   mediaAttachment,
@@ -126,6 +129,7 @@ export {
   AmityCreateProfilePage,
   AmityUserRelationshipPage,
   AmityBlockedUsersPage,
+  AmityNotificationTrayPage,
   AmityAllCategoriesPage,
   AmityCommunitiesByCategoryPage,
   CommunityProfilePage,

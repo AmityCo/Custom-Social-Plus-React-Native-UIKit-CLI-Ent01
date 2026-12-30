@@ -32,10 +32,9 @@ import {
 import { getAmityUser } from '../../../../../../core/legacy/user';
 import { Pressable } from 'react-native';
 import useAuth from '../../../../../../core/hooks/useAuth';
-import {
-  isReportTarget,
-  unReportTargetById,
-} from '../../../../../../core/legacy/feed';
+import { useSyncedText } from '../../../../../../core/hooks/useSyncedText';
+import { unReportTargetById } from '../../../../../../core/legacy/feed';
+import Skeleton from '../../../../../../core/components/Skeleton/Skeleton';
 import EditCommentModal from '../../../../../components/legacy/EditCommentModal';
 import { useTheme } from 'react-native-paper';
 import type { MyMD3Theme } from '../../../../../../core/providers/AmityUIKitProvider';
@@ -44,6 +43,7 @@ import { CommentRepository } from '@amityco/ts-sdk-react-native';
 import { useGlobalBehavior, useTimeDifference } from '../../../../../hooks';
 import ModeratorBadgeElement from '../../../../../elements/ModeratorBadgeElement/ModeratorBadgeElement';
 import { BrandBadge } from '../../../../../elements/BrandBadge';
+import { UserTagBadges } from '../../../../../elements/UserTagBadges';
 import { ComponentID, PageID } from '../../../../../enums';
 import { LinkPreview } from '../../../../../components/PreviewLink/LinkPreview';
 import AmityReactionListComponent from '../../../../reaction/components/List';
@@ -56,6 +56,7 @@ import { Text } from '../../../../../../core/components/Text';
 import { isPendingComment, isVisibleComment } from '../../../../../utils';
 import {
   ContentReportReason,
+  useCommentReportedByMe,
   useReportReasonSheet,
 } from '../../../../report/ContentReportReason';
 import { ReportContentType } from '../../../../../types';
@@ -108,7 +109,6 @@ const CommentListItem = ({
     createdAt,
     reactions,
     myReactions,
-    childrenComment,
     editedAt,
     mentionPosition,
     referenceId,
@@ -135,9 +135,14 @@ const CommentListItem = ({
     useState<Amity.LiveCollection<Amity.InternalComment<any>>>();
   const { onNextPage, hasNextPage } = replyCommentCollection ?? {};
   const [isOpenReply, setIsOpenReply] = useState<boolean>(false);
-  const [textComment, setTextComment] = useState<string>(data?.text);
+  const [textComment, setTextComment] = useSyncedText(data?.text);
   const [isVisible, setIsVisible] = useState(false);
-  const [isReportByMe, setIsReportByMe] = useState<boolean>(false);
+  const {
+    isReportedByMe: isReportByMe,
+    isCheckingReportedByMe,
+    checkReportedByMe,
+    setIsReportedByMe: setIsReportByMe,
+  } = useCommentReportedByMe(commentId);
   const {
     isReportReasonVisible,
     openReportReason,
@@ -161,6 +166,8 @@ const CommentListItem = ({
 
   const openModal = () => {
     setIsVisible(true);
+    // Report or Unreport is decided now, not when the row appeared.
+    if (user?.userId !== (client as Amity.Client).userId) checkReportedByMe();
   };
 
   const closeModal = () => {
@@ -170,13 +177,6 @@ const CommentListItem = ({
       useNativeDriver: true,
     }).start(() => setIsVisible(false));
   };
-  const checkIsReport = async () => {
-    const isReport = await isReportTarget('comment', commentId);
-    if (isReport) {
-      setIsReportByMe(true);
-    }
-  };
-
   const formatReplyComments = async (
     replyComments,
     isPreviewReply: boolean = false
@@ -198,6 +198,9 @@ const CommentListItem = ({
             avatarFileId: userObject.data.avatarFileId,
             avatarCustomUrl: userObject.data?.avatarCustomUrl,
             isBrand: userObject.data?.isBrand,
+            tags: userObject.data?.tags,
+            createdAt: userObject.data?.createdAt,
+            isDeleted: userObject.data?.isDeleted,
           };
 
           return {
@@ -245,9 +248,6 @@ const CommentListItem = ({
     setIsOpenReply(true);
     getReplyComments();
   };
-  useEffect(() => {
-    checkIsReport();
-  }, [childrenComment]);
 
   const addReactionToComment: () => Promise<void> = async () => {
     if (isLike && likeReaction) {
@@ -385,16 +385,25 @@ const CommentListItem = ({
                 {user?.isBrand && <BrandBadge width={16} height={16} />}
               </View>
             </TouchableOpacity>
-            {targetType === 'community' && targetId && (
-              // eslint-disable-next-line react-native/no-inline-styles
-              <View style={{ marginVertical: 6 }}>
+            {targetType === 'community' && targetId ? (
+              <View style={styles.badges}>
                 <ModeratorBadgeElement
                   pageID={PageID.WildCardPage}
                   communityId={targetId}
                   userId={user?.userId}
                   componentID={ComponentID.post_content}
                 />
+                <UserTagBadges
+                  user={user}
+                  componentId={ComponentID.post_content}
+                />
               </View>
+            ) : (
+              <UserTagBadges
+                user={user}
+                componentId={ComponentID.post_content}
+                style={styles.badges}
+              />
             )}
             {textComment && (
               <LinkPreview
@@ -483,6 +492,8 @@ const CommentListItem = ({
           )}
           {isOpenReply && replyCommentList?.length > 0 && (
             <FlatList
+              // Keeps a reply's open modal alive - see PostComment.
+              removeClippedSubviews={false}
               data={replyCommentList}
               renderItem={({ item }) => (
                 // Pending replies show faded and untappable, as comments do.
@@ -573,6 +584,17 @@ const CommentListItem = ({
                     Delete Comment
                   </Text>
                 </TouchableOpacity>
+              </View>
+            ) : isCheckingReportedByMe ? (
+              // Holds the row until the check answers, so Report can't be
+              // tapped on an out-of-date answer.
+              <View
+                style={[styles.modalRow, styles.modalRowPlaceholder]}
+                accessible
+                accessibilityLabel="Loading"
+              >
+                <Skeleton.Circle width={20} height={20} />
+                <Skeleton.Line width={120} height={12} />
               </View>
             ) : (
               <TouchableOpacity

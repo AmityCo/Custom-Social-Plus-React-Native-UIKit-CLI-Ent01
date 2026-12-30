@@ -1,6 +1,8 @@
 export * from './post/useUserFeed';
 export * from './post/usePostCollection';
 export * from './post/usePinnedPostCollection';
+export * from './post/useSemanticSearchPostCollection';
+export * from './post/useSearchPostWithHashtagCollection';
 export * from './category/useCategoryCollection';
 export * from './search/useSearchMemberByDisplayNameCollection';
 export * from './community/useCommunityMemberCollection';
@@ -9,3 +11,4 @@ export * from './user/useUserCollection';
 export * from './user/useFollowerCollection';
 export * from './user/useFollowingCollection';
 export * from './user/useBlockedUsersCollection';
+export * from './notification/useNotificationTrayItemsCollection';

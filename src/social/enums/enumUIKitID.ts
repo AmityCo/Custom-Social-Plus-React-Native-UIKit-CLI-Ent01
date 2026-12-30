@@ -33,6 +33,7 @@ export enum PageID {
   community_comments_notification_page = 'community_comments_notification_page',
   community_stories_notification_page = 'community_stories_notification_page',
   community_livestreams_notification_page = 'community_livestreams_notification_page',
+  notification_tray_page = 'notification_tray_page',
 }
 export enum ComponentID {
   content_report_reason = 'content_report_reason',
@@ -68,6 +69,8 @@ export enum ComponentID {
   user_feed = 'user_feed',
   user_image_feed = 'user_image_feed',
   user_video_feed = 'user_video_feed',
+  invitation_section = 'invitation_section',
+  post_search_result = 'post_search_result',
 }
 export enum ElementID {
   submit_button = 'submit_button',
@@ -108,6 +111,7 @@ export enum ElementID {
   back_button = 'back_button',
   menu_button = 'menu_button',
   moderator_badge = 'moderator_badge',
+  user_tag_badge = 'user_tag_badge',
   timestamp = 'timestamp',
   post_content_view_count = 'post_content_view_count',
   reaction_button = 'reaction_button',
@@ -237,6 +241,23 @@ export enum ElementID {
   blocked_user_video_feed_info = 'blocked_user_video_feed_info',
   copy_link = 'copy_link',
   share_link = 'share_link',
+  notification_tray_button = 'notification_tray_button',
+  empty_notification = 'empty_notification',
+  invitation_section_title = 'invitation_section_title',
+  accept_invite_button = 'accept_invite_button',
+  decline_invite_button = 'decline_invite_button',
+  community_privacy_private_and_visible_icon = 'community_privacy_private_and_visible_icon',
+  community_privacy_private_and_visible_title = 'community_privacy_private_and_visible_title',
+  community_privacy_private_and_visible_description = 'community_privacy_private_and_visible_description',
+  community_privacy_private_and_hidden_icon = 'community_privacy_private_and_hidden_icon',
+  community_privacy_private_and_hidden_title = 'community_privacy_private_and_hidden_title',
+  community_privacy_private_and_hidden_description = 'community_privacy_private_and_hidden_description',
+  community_membership_title = 'community_membership_title',
+  community_membership_description = 'community_membership_description',
+  community_membership_sub_description = 'community_membership_sub_description',
+  intellectual_property_description = 'intellectual_property_description',
+  copy_content_id_button = 'copy_content_id_button',
+  intellectual_property_policy_button = 'intellectual_property_policy_button',
 }
 
 export interface UiKitConfigKeys {

@@ -11,7 +11,7 @@ import { AmityPostCategory } from '../../social/enums/AmityPostContentComponentS
 
 export type RootStackParamList = {
   AmitySocialHomePage: { postIdCallBack?: string };
-  AmitySocialGlobalSearchPage: undefined;
+  AmitySocialGlobalSearchPage: { keyword?: string } | undefined;
   AmityMyCommunitiesSearchPage: undefined;
   CommunityHome: {
     communityId: string;
@@ -115,6 +115,8 @@ export type RootStackParamList = {
   BlockedUsers: undefined;
 
   UserPendingFollowRequests: undefined;
+
+  NotificationTray: undefined;
 
   ImageViewer: {
     images: { uri: string }[];

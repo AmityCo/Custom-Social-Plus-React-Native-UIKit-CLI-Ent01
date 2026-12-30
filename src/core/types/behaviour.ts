@@ -1,4 +1,5 @@
 import { TabName } from '../../social/enums';
+import type { ReportContentType } from '../../social/types';
 import { UserProfilePageProps } from '../../social/features/user/Profile/Profile';
 import { RootStackParamList } from '../routes/RouteParamList';
 
@@ -14,6 +15,13 @@ export type AddMemberPageContext = {
 
 export type CommunitySettingPageContext = {
   community: Amity.Community;
+};
+
+export type IntellectualPropertyReportContext = {
+  /** The postId or commentId of the reported content. */
+  contentId: string;
+  /** A reply is reported as a comment, but keeps its own type here. */
+  contentType: ReportContentType;
 };
 
 export interface IBehaviour {
@@ -47,11 +55,12 @@ export interface IBehaviour {
     goToMyCommunitiesSearchPage?: () => void;
     onPressCreate?: () => void;
     /**
-     * Called when the back button in the social home header is pressed.
+     * Called when the close (X) button in the social home header is pressed.
      * The button is only rendered when this callback is provided — the social
      * home page is typically a root screen, so there is no default back action.
      */
     onBack?: () => void;
+    goToNotificationTrayPage?: () => void;
   };
   AmityGlobalFeedComponentBehavior?: {
     goToPostDetailPage?: (arg?: string) => void;
@@ -63,6 +72,11 @@ export interface IBehaviour {
     }) => void;
     goToUserProfilePage?: (arg?: { userId?: string }) => void;
     goToPostComposerPage?: () => void;
+    /**
+     * Called when a hashtag in a post is tapped. `keyword` includes the `#`.
+     * Default opens the global search page on that hashtag's posts.
+     */
+    goToSocialGlobalSearchPage?: (context: { keyword: string }) => void;
   };
   AmityPostComposerPageBehavior?: {
     onPressPost?: () => void;
@@ -165,6 +179,14 @@ export interface IBehaviour {
   AmityBlockedUsersPageBehavior?: {
     goToUserProfilePage?: (context: RootStackParamList['UserProfile']) => void;
   };
+  AmityNotificationTrayPageBehavior?: {
+    goToPostDetailPage?: (context: RootStackParamList['PostDetail']) => void;
+    goToCommunityProfilePage?: (
+      context: RootStackParamList['CommunityProfilePage']
+    ) => void;
+    goToUserProfilePage?: (context: RootStackParamList['UserProfile']) => void;
+    goToEditUserPage?: (context: RootStackParamList['EditUser']) => void;
+  };
   AmityUserRelationshipPageBehavior?: {
     goToUserProfilePage?: (context: RootStackParamList['UserProfile']) => void;
   };
@@ -179,5 +201,19 @@ export interface IBehaviour {
   };
   AmityUserFeedComponentBehavior?: {
     goToPostDetailPage?: (arg?: string) => void;
+  };
+  AmityContentReportReasonComponentBehavior?: {
+    /**
+     * Called when "Continue to Intellectual Property Policy" is pressed, once a
+     * post, comment or reply has been reported for intellectual property
+     * infringement. Open your policy page or claim form here; the guest pastes
+     * the content ID into it. Called after the report sheet has closed.
+     *
+     * Without it, the dialog still shows the content ID to copy, with a Close
+     * button and no Continue.
+     */
+    goToIntellectualPropertyPolicy?: (
+      context: IntellectualPropertyReportContext
+    ) => void;
   };
 }

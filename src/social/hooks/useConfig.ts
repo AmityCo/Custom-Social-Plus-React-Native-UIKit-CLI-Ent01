@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { ConfigContext } from '../../core/providers/ConfigProvider';
 import {
   IUIKitConfigOptions,
+  FounderBadge,
   UIKitElementConfig,
 } from '../../core/types/config';
 
@@ -9,6 +10,7 @@ interface IUIKitConfig {
   preferred_theme: 'light' | 'dark' | 'default';
   globalTheme: Record<string, any>;
   excludes: string[];
+  userFounderBadges?: FounderBadge[];
   getConfig: (key: string) => any;
   getDefaultConfig: (key: string) => any;
   getUiKitConfig: (arg: IUIKitConfigOptions) => UIKitElementConfig | undefined;
@@ -18,6 +20,7 @@ const useConfig = (): IUIKitConfig => {
     preferred_theme,
     globalTheme,
     excludes,
+    userFounderBadges,
     getConfig,
     getUiKitConfig,
     getDefaultConfig,
@@ -27,6 +30,7 @@ const useConfig = (): IUIKitConfig => {
     preferred_theme,
     globalTheme,
     excludes,
+    userFounderBadges,
     getConfig,
     getUiKitConfig,
     getDefaultConfig,

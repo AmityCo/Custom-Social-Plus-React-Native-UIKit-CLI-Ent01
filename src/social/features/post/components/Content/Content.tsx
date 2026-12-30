@@ -14,6 +14,7 @@ import { ComponentID, ElementID, PageID } from '../../../../enums';
 import AvatarElement from '../../../../elements/CommonElements/AvatarElement';
 import ModeratorBadgeElement from '../../../../elements/ModeratorBadgeElement/ModeratorBadgeElement';
 import { BrandBadge } from '../../../../elements/BrandBadge';
+import { UserTagBadges } from '../../../../elements/UserTagBadges';
 import AmityPostEngagementActionsComponent from '../EngagementActions';
 
 import { useAmityComponent, useUser, isModerator } from '../../../../hooks';
@@ -39,6 +40,8 @@ type AmityPostContentComponentProps = {
   isCommunityNameShown?: boolean;
   showedAllOptions?: boolean;
   category?: AmityPostCategory;
+  /** A search keyword to highlight in the post text. */
+  keyword?: string;
 };
 export interface MediaUri {
   uri: string;
@@ -56,6 +59,7 @@ const AmityPostContentComponent: FC<AmityPostContentComponentProps> = ({
   AmityPostContentComponentStyle = AmityPostContentComponentStyleEnum.detail,
   isCommunityNameShown = true,
   category = AmityPostCategory.GENERAL,
+  keyword,
 }) => {
   const theme = useTheme() as MyMD3Theme;
   const {
@@ -272,6 +276,16 @@ const AmityPostContentComponent: FC<AmityPostContentComponentProps> = ({
                     </Text>
                   </View>
                 )}
+                <UserTagBadges
+                  user={creator}
+                  pageId={pageId}
+                  componentId={componentId}
+                  max={isCommunityModerator ? 1 : 2}
+                >
+                  <Text allowFontScaling={false} style={styles.dot}>
+                    ·
+                  </Text>
+                </UserTagBadges>
                 <TimestampElement
                   createdAt={createdAt}
                   style={styles.headerTextTime}
@@ -314,6 +328,7 @@ const AmityPostContentComponent: FC<AmityPostContentComponentProps> = ({
               showedAllOptions={showedAllOptions}
               mentionPositionArr={mentionPositionArr}
               disabledPoll={communityData?.isPublic && !communityData?.isJoined}
+              keyword={keyword}
             />
           </View>
           <AmityPostEngagementActionsComponent

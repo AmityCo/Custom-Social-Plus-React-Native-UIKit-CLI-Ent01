@@ -24,6 +24,9 @@ export { Feed as AmityUserFeedComponent } from './features/user/Profile/componen
 export { ImageFeed as AmityUserImageFeedComponent } from './features/user/Profile/components/ImageFeed';
 export { VideoFeed as AmityUserVideoFeedComponent } from './features/user/Profile/components/VideoFeed';
 
+// Notification
+export { NotificationTrayScreen as AmityNotificationTrayPage } from './screens';
+
 // Poll
 export { default as AmityPollTargetSelectionPage } from './features/poll/TargetSelection';
 export { default as AmityPollPostComposerPage } from './features/poll/Composer';
@@ -56,6 +59,7 @@ export { default as AmityDetailedMediaAttachmentComponent } from './features/pos
 export { default as AmityPostCommentComponent } from './features/comment/components/PostComment';
 export { default as AmityPostEngagementActionsComponent } from './features/post/components/EngagementActions';
 export { default as AmityUserSearchResultComponent } from './features/search/components/UserSearchResult';
+export { PostSearchResult as AmityPostSearchResultComponent } from './features/search/components/PostSearchResult';
 export { default as AmityReactionListComponent } from './features/reaction/components/List';
 export { default as AmityCommunityFeedComponent } from './screens/CommunityProfile/components/Feed';
 export { default as AmityCommunityHeaderComponent } from './screens/CommunityProfile/components/Header';

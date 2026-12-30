@@ -310,6 +310,41 @@ export default function App() {
 }
 ```
 
+#### Showing user tags as badges
+
+A user tag can show as a badge under the user's name on posts, comments, replies and profiles. There is nothing to set up in the app: in the console, go to Users > Tag management and end the tag's description with `badge:` and the badge's name, for example:
+
+```
+For our first members badge:Founder
+```
+
+- The badge shows the tag's name and colors. Tags without `badge:` in their description are not shown, unless their ID is in `user_founder_badges`.
+- To replace a badge's tag, put the same `badge:Founder` in the new tag's description. A user who has both tags sees only the newest.
+- Posts, comments and replies show a user's first two badges and "+N", or only the first in posts by a moderator. The profile shows all of them.
+
+#### Giving a badge to everyone who joined in a period
+
+A tag can also show on every user whose social.plus account was created in a period, without assigning it to them:
+
+1. In the console, go to Users > Tag management, create the tag and assign it to at least one user.
+2. Select Copy tag ID, and add it to `uikit.config.json`:
+
+```json
+"user_founder_badges": [
+  {
+    "tag_id": "YOUR_TAG_ID",
+    "joined_from": "2027-02-01T00:00:00Z",
+    "joined_before": "2027-03-01T00:00:00Z"
+  }
+]
+```
+
+- The badge shows the tag's name and colors, so you can change them in the console without releasing the app. A new tag has a new ID, so edit the tag instead of replacing it.
+- To give the badge to anyone else, assign the tag to them. This tag doesn't need `badge:` in its description.
+- At least one user must have the tag. Without that, the app can't read it and the badge doesn't show.
+- `joined_before` is not included, so this example covers February 2027. `Z` is UTC; use an offset such as `-05:00` for another time zone.
+- Each network has its own tag IDs. To use one config for several networks, add an entry for each.
+
 ### Using Theme
 
 #### Using the default theme

@@ -61,6 +61,7 @@ import {
 } from '@amityco/ts-sdk-react-native';
 import { useFile } from '../../../hooks';
 import useMention from '../../../hooks/useMention';
+import { useHashtagLimit } from '../../../hooks/useHashtagLimit';
 import { getPostErrorMessage } from '../../../utils/errors';
 import {
   ALERT,
@@ -150,7 +151,10 @@ const AmityPostComposerPage: FC<AmityPostComposerPageType> = ({
       displayVideos.length > 0) &&
     (displayImages.length <= 10 || displayVideos.length <= 10);
 
+  useHashtagLimit(inputMessage);
+
   const { renderInput, renderSuggestions } = useMention({
+    highlightHashtags: true,
     value: inputMessage,
     onChange: setInputMessage,
     communityId: privateCommunityId,

@@ -80,6 +80,8 @@ export const MAXIMUM_POST_CHARACTERS = 50000;
 
 export const MAX_MENTION_USERS = 30;
 
+export const MAX_HASHTAGS = 30;
+
 export const ERROR_CODE = {
   BLOCKED_WORD: '400308',
   BLOCKED_URL: '400309',
@@ -94,6 +96,7 @@ export const ERROR_CODE = {
     'Amity SDK (500000): Image uploading failed: Request has invalid image format',
   DISPLAY_NAME_UPDATE: '400301',
   ITEM_NOT_FOUND: '400400',
+  INVITATION_UNAVAILABLE: '500000',
 };
 
 export const VISITOR_USAGE_LIMIT_MESSAGE = {
@@ -112,6 +115,11 @@ export const IMAGE_UPLOAD_ERROR_MESSAGE = {
   GENERIC: 'Failed to upload image. Please try again.',
 };
 
+export const VIDEO_UPLOAD_ERROR_MESSAGE = {
+  INAPPROPRIATE: "This video isn't allowed. Please choose a different one.",
+  GENERIC: 'Failed to upload video. Please try again.',
+};
+
 export const PROFILE_ERROR_MESSAGE = {
   BLOCKED_WORD:
     "Your profile wasn't saved as it contains an inappropriate word.",
@@ -121,6 +129,7 @@ export const PROFILE_ERROR_MESSAGE = {
     "Your profile wasn't saved as the photo isn't allowed. Please choose a different one.",
   DISPLAY_NAME_NOT_ALLOWED:
     'Only an administrator can update the display name.',
+  DISPLAY_NAME_TOO_SHORT: 'Display name must be at least 3 characters.',
   GLOBAL_BAN: 'Your account has been banned.',
   RATE_LIMIT: 'Too many requests. Please wait a moment and try again.',
   NETWORK: 'No connection. Check your internet and try again.',
@@ -144,6 +153,8 @@ export const POST_ERROR_MESSAGE = {
 };
 
 export const CHARACTER_LIMIT = {
+  // Search needs a 3-character keyword, so a shorter name could never be found.
+  USER_DISPLAY_NAME_MIN: 3,
   USER_DISPLAY_NAME: 100,
   USER_DESCRIPTION: 180,
   COMMUNITY_NAME: 30,
@@ -247,6 +258,25 @@ export const TOAST = {
       },
     },
   },
+  NOTIFICATION_TRAY: {
+    LOAD: {
+      FAILED: 'Oops, something went wrong.',
+    },
+    OPEN: {
+      FAILED: 'Oops, something went wrong.',
+    },
+  },
+  COMMUNITY_INVITATION: {
+    ACCEPT: {
+      SUCCESS: (communityName: string) => `You joined ${communityName}.`,
+      FAILED: 'Failed to accept invitation. Please try again.',
+    },
+    DECLINE: {
+      SUCCESS: 'Invitation declined.',
+      FAILED: 'Failed to decline invitation. Please try again.',
+    },
+    UNAVAILABLE: 'This invitation is no longer available.',
+  },
 } as const;
 
 export const ALERT = {
@@ -297,6 +327,19 @@ export const ALERT = {
     TOO_MANY: {
       TITLE: 'Too many users mentioned',
       MESSAGE: 'You can only mention up to %s users per post.',
+    },
+  },
+  HASHTAG: {
+    TOO_MANY: {
+      TITLE: 'Hashtag limit reached',
+      MESSAGE: 'You can only add up to %s hashtags per post.',
+    },
+  },
+  COMMUNITY_INVITATION: {
+    DECLINE: {
+      TITLE: 'Decline invitation?',
+      MESSAGE: "If you change your mind, you'll have to request to join again.",
+      ACTION: 'Decline',
     },
   },
 } as const;

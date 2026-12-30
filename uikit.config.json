@@ -443,7 +443,7 @@
       "text": "Public"
     },
     "community_setup_page/*/community_privacy_public_description": {
-      "text": "Anyone can join, view, and search the posts in this community."
+      "text": "Community is discoverable by anyone. Content is visible to anyone."
     },
     "community_setup_page/*/community_add_member_title": {
       "text": "Member"
@@ -729,6 +729,63 @@
     "community_comments_notification_page/*/*": {},
     "community_stories_notification_page/*/*": {},
     "community_livestreams_notification_page/*/*": {},
-    "*/content_report_reason/*": {}
+    "*/content_report_reason/*": {},
+    "social_home_page/top_navigation/notification_tray_button": {
+      "image": "value"
+    },
+    "notification_tray_page/*/*": {},
+    "notification_tray_page/*/back_button": {
+      "image": "value"
+    },
+    "notification_tray_page/*/title": {
+      "text": "Notifications"
+    },
+    "notification_tray_page/*/empty_notification": {
+      "text": "No notifications"
+    },
+    "notification_tray_page/invitation_section/*": {},
+    "notification_tray_page/invitation_section/invitation_section_title": {
+      "text": "Requests"
+    },
+    "notification_tray_page/invitation_section/accept_invite_button": {
+      "text": "Join"
+    },
+    "notification_tray_page/invitation_section/decline_invite_button": {
+      "text": "Decline"
+    },
+    "community_setup_page/*/community_privacy_private_and_visible_icon": {
+      "image": "value"
+    },
+    "community_setup_page/*/community_privacy_private_and_visible_title": {
+      "text": "Private & visible"
+    },
+    "community_setup_page/*/community_privacy_private_and_visible_description": {
+      "text": "Community is discoverable by anyone. Content is hidden from non-members."
+    },
+    "community_setup_page/*/community_privacy_private_and_hidden_icon": {
+      "image": "value"
+    },
+    "community_setup_page/*/community_privacy_private_and_hidden_title": {
+      "text": "Private & hidden"
+    },
+    "community_setup_page/*/community_privacy_private_and_hidden_description": {
+      "text": "Community and content are hidden from non-members, and cannot be discovered via search."
+    },
+    "community_setup_page/*/community_membership_title": {
+      "text": "Membership"
+    },
+    "community_setup_page/*/community_membership_description": {
+      "text": "Requires moderator approval"
+    },
+    "community_setup_page/*/community_membership_sub_description": {
+      "text": "Users will become members only when their join request is approved by a moderator of this community."
+    },
+    "social_global_search_page/post_search_result/*": {},
+    "*/content_report_reason/intellectual_property_description": {
+      "text": "To report this content, please review the Celebrity Community Intellectual Property Policy. Before you continue, you can copy this content ID below to help identify the content. Check that all information is correct before you submit the report."
+    },
+    "*/content_report_reason/intellectual_property_policy_button": {
+      "text": "Continue to Intellectual Property Policy"
+    }
   }
 }

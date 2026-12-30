@@ -9,15 +9,26 @@ import AmityCommunitySearchResultComponent from '../../features/search/component
 import { PageID } from '../../enums';
 import { useAmityPage } from '../../hooks';
 import AmityUserSearchResultComponent from '../../features/search/components/UserSearchResult';
+import { PostSearchResult } from '../../features/search/components/PostSearchResult';
 import CommunityListSkeleton from '../../components/CommunityListSkeleton/CommunityListSkeleton';
 import { View } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../../core/routes/RouteParamList';
 
-const AmitySocialGlobalSearchPage = () => {
+// Optional: a host can also render the page itself, without a route.
+type AmitySocialGlobalSearchPageProps = Partial<
+  NativeStackScreenProps<RootStackParamList, 'AmitySocialGlobalSearchPage'>
+>;
+
+const AmitySocialGlobalSearchPage = ({
+  route,
+}: AmitySocialGlobalSearchPageProps) => {
+  const initialKeyword = route?.params?.keyword ?? '';
   const pageId = PageID.social_global_search_page;
   const { isExcluded, themeStyles } = useAmityPage({ pageId });
   const styles = useStyles(themeStyles);
-  const [searchValue, setSearchValue] = useState('');
-  const [searchType, setSearchType] = useState(TabName.Communities);
+  const [searchValue, setSearchValue] = useState(initialKeyword);
+  const [searchType, setSearchType] = useState(TabName.Posts);
 
   const { searchResult, onNextCommunityPage, onNextUserPage, isLoading } =
     useAmityGlobalSearchViewModel(searchValue, searchType);
@@ -38,12 +49,15 @@ const AmitySocialGlobalSearchPage = () => {
       <AmityTopSearchBarComponent
         searchType={searchType}
         setSearchValue={setSearchValue}
+        initialValue={initialKeyword}
       />
       <CustomTab
         onTabChange={setSearchType}
-        tabName={[TabName.Communities, TabName.Users]}
+        tabName={[TabName.Posts, TabName.Communities, TabName.Users]}
       />
-      {isCommunity ? (
+      {searchType === TabName.Posts ? (
+        <PostSearchResult pageId={pageId} keyword={searchValue} />
+      ) : isCommunity ? (
         <>
           {isLoading && !searchResult && renderCommunitySkeleton()}
           <AmityCommunitySearchResultComponent

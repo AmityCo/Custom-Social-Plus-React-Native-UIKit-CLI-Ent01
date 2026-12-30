@@ -35,10 +35,12 @@ export const BehaviourProvider = ({
       AmityPostComposerPageBehavior: {},
       AmityUserProfilePageBehavior: {},
       AmityBlockedUsersPageBehavior: {},
+      AmityNotificationTrayPageBehavior: {},
       AmityUserRelationshipPageBehavior: {},
       AmityUserProfileHeaderComponentBehavior: {},
       AmityUserPendingFollowRequestsPageBehavior: {},
       AmityUserFeedComponentBehavior: {},
+      AmityContentReportReasonComponentBehavior: {},
     }),
     []
   );
